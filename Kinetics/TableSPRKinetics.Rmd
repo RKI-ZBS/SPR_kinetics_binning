@@ -1,0 +1,53 @@
+---
+title: "Tables Kinetics"
+author: "Daniel Stern"
+date: "2024-07-10"
+output: word_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE)
+suppressPackageStartupMessages({
+  library(dplyr)
+  library(flextable)
+  library(officer)
+})
+
+load("output/kineticsnewexport.Rdata")
+
+if (!exists("kineticsnewexport")) {
+  stop("Die Variable 'kineticsnewexport' wurde nicht gefunden. Stellen Sie sicher, dass die Datei 'output/kineticsnewexport.Rdata' die Variable enthält.")
+}
+```
+
+## Results of SPR kinetics
+
+Table 1. Binding kinetics (association rate constants ka, dissociation rate constants kd, binding equlilibrium constandt KD; mean and standard deviations for number of n interactions) of ricin specific mAbs against ricin D, ricin E or agglutinin as determined by SPR for all mAbs that followed a 1:1 Langmuir binding interaction. 
+
+```{r table}
+
+(   kineticsnewexport %>%
+      flextable() %>% 
+      set_header_labels(Antigene = "Antigen",
+                        meanka = "ka (mean)",
+                        sdka = "ka (SD)",
+                        meankd = "ka (mean)",
+                        sdka = "ka (SD)",
+                        meanKD = "KD (mean)",
+                        sdKD = "KD (SD)",
+                        meankdfit = "kd fit (mean)",
+                        sdkdfit = "kd fit (SD)",
+                        meanKDfit = "KD fit (mean)",
+                        sdKDfit = "KD fit (SD)")
+    %>% hline_bottom( part = "header",
+                      border = fp_border_default( width = 0.5 ) # inches
+    )
+    %>% colformat_double(j = c(2:12), digits = 2 ) 
+    %>% width( j = 2:3, width = 1.5 ) # inches
+)
+```
+/# Not shown are interactions, that showed complex binding behavior due to cross reactivities or that did not show binding at all. \n
+
+† Dissociation rate constants were refitted to ln-transformed, normalized binding curves by using linear regression. \n
+
+‡ Despite re-fitting the dissociation rate constants, reliable results could only be obtained from one of two independent measurement (technical replicates)
